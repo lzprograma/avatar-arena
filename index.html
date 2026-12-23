@@ -83,13 +83,13 @@
 </head>
 <body>
 <header>
-  <div class="brand"><span data-i18n="app.title">头像大乱斗</span> <small data-i18n="app.subtitle"></small></div>
+  <div class="brand"><span data-i18n="app.title">Avatar Arena</span> <small data-i18n="app.subtitle"></small></div>
   <div class="badges">
-    <span class="badge"><span class="dot" id="bridgeDot"></span><b id="bridgeState">数据桥：未连接</b></span>
-    <span class="badge" id="modeBadge" data-i18n="badge.demo">演示模式</span>
-    <button id="btnOrientation" data-i18n="btn.toPortrait">切换到竖屏 9:16</button>
-    <button id="btnVoice" data-i18n="btn.voiceOff">播报：关</button>
-    <button id="btnRecord" data-i18n="btn.record">记录本局王者</button>
+    <span class="badge"><span class="dot" id="bridgeDot"></span><b id="bridgeState">TikTok LIVE: desconectado</b></span>
+    <span class="badge" id="modeBadge" data-i18n="badge.demo">Modo demonstração</span>
+    <button id="btnOrientation" data-i18n="btn.toPortrait">Mudar para vertical 9:16</button>
+    <button id="btnVoice" data-i18n="btn.voiceOff">Narração: desligada</button>
+    <button id="btnRecord" data-i18n="btn.record">Registrar campeão da rodada</button>
   </div>
 </header>
 
@@ -98,15 +98,15 @@
     <div class="stage" id="stage"><canvas id="arena"></canvas></div>
     <div class="dock">
       <input id="say" maxlength="60" data-i18n-ph="dock.placeholder" placeholder="Simular comentário no jogo (não envia mensagem ao TikTok)…">
-      <button class="primary" id="btnSay" data-i18n="dock.send">发弹幕</button>
-      <button id="btnLike" data-i18n="dock.like">点赞 ×10</button>
+      <button class="primary" id="btnSay" data-i18n="dock.send">Testar comentário</button>
+      <button id="btnLike" data-i18n="dock.like">Simular curtidas ×10</button>
       <button data-gift="Coração" title="Simular presente: coração">💗</button>
       <button data-gift="Cerveja" title="Simular presente: cerveja">🍺</button>
       <button data-gift="Rosa" title="Simular presente: rosa">🌹</button>
       <button data-gift="Foguete" title="Simular presente: foguete">🚀</button>
-      <button id="btnJoin" data-i18n="dock.join">＋ 新观众进场</button>
-      <button id="btnDemo" data-i18n="btn.demoOn">演示模式：开</button>
-      <button id="btnClear" data-i18n="dock.clear">🧹 清屏</button>
+      <button id="btnJoin" data-i18n="dock.join">+ Participante de teste</button>
+      <button id="btnDemo" data-i18n="btn.demoOn">Demonstração: ligada</button>
+      <button id="btnClear" data-i18n="dock.clear">🧹 Limpar arena</button>
     </div>
     <div class="hint" data-i18n="panel.hint"></div>
   </section>
@@ -124,28 +124,28 @@
       <div class="help" data-i18n="bridge.note"></div>
     </div>
 
-    <h2 data-i18n="panel.round">本局</h2>
+    <h2 data-i18n="panel.round">Rodada atual</h2>
     <div class="card">
-      <div class="round-head"><span id="roundLabel">第 1 局</span><b id="roundLeft">10:00</b></div>
+      <div class="round-head"><span id="roundLabel">Rodada 1</span><b id="roundLeft">10:00</b></div>
       <div class="round-bar"><i id="roundBar" style="width:0%"></i></div>
     </div>
 
-    <h2 data-i18n="panel.hall">王者墙</h2>
+    <h2 data-i18n="panel.hall">Galeria dos campeões</h2>
     <div class="card hall" id="hall"></div>
 
-    <h2 data-i18n="panel.rank">体型榜</h2>
+    <h2 data-i18n="panel.rank">Ranking de tamanho</h2>
     <div class="card rank" id="rank"></div>
 
-    <h2 data-i18n="panel.events">直播事件</h2>
+    <h2 data-i18n="panel.events">Eventos da LIVE</h2>
     <div class="card events" id="events"></div>
 
-    <h2 data-i18n="panel.log">播报</h2>
+    <h2 data-i18n="panel.log">Avisos do jogo</h2>
     <div class="card log" id="log"></div>
 
-    <h2 data-i18n="panel.settings">现场调参</h2>
+    <h2 data-i18n="panel.settings">Configurações ao vivo</h2>
     <div class="card params" id="settingsBody"></div>
 
-    <h2 data-i18n="panel.help">怎么玩</h2>
+    <h2 data-i18n="panel.help">Como jogar</h2>
     <div class="card help">
       <div data-i18n="help.like"></div>
       <div data-i18n="help.comment"></div>
@@ -517,7 +517,7 @@ const link = FORCED_DEMO
             : state.state === "error"
               ? tr("badge.error")
               : tr("badge.bridge");
-        demo.quiet = live || !settings.demo;
+        demo.quiet = live || connecting || !settings.demo;
         if (live) liveHint(tr("bridge.connected"), "ok");
         else if (state.state === "error") {
           liveHint(tr("bridge.error", { msg: state.error || "Verifique o perfil e tente novamente." }), "warn");
