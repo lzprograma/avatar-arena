@@ -27,17 +27,17 @@ function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 // 体型档位：环的颜色 + 称号（越大越显眼，这是“被看见”的奖励）
 export function tierOf(mass) {
   const m = mass / 100;
-  if (m >= 12) return { ring: '#ff4d6d', label: '霸主', glow: 'rgba(255,77,109,.55)' };
-  if (m >= 6) return { ring: '#ffd166', label: '巨物', glow: 'rgba(255,209,102,.45)' };
-  if (m >= 3) return { ring: '#c9a7ff', label: '大块头', glow: 'rgba(201,167,255,.40)' };
-  if (m >= 1.6) return { ring: '#7ee7c7', label: '壮实', glow: 'rgba(126,231,199,.32)' };
-  return { ring: '#e8e2d4', label: '萌新', glow: 'rgba(232,226,212,.22)' };
+  if (m >= 12) return { ring: '#ff4d6d', label: 'Lenda', glow: 'rgba(255,77,109,.55)' };
+  if (m >= 6) return { ring: '#ffd166', label: 'Gigante', glow: 'rgba(255,209,102,.45)' };
+  if (m >= 3) return { ring: '#c9a7ff', label: 'Grandão', glow: 'rgba(201,167,255,.40)' };
+  if (m >= 1.6) return { ring: '#7ee7c7', label: 'Forte', glow: 'rgba(126,231,199,.32)' };
+  return { ring: '#e8e2d4', label: 'Iniciante', glow: 'rgba(232,226,212,.22)' };
 }
 
 export class ArenaRender {
   constructor(canvas, { t = (k, v) => (v ? String(k) : String(k)), lang = 'zh' } = {}) {
     this.t = t;
-    this.lang = lang === 'en' ? 'en' : 'zh';
+    this.lang = 'pt-BR';
     this.round = null;      // {index, remaining, progress}
     this.lastWinner = '';   // 上局王者
     this.canvas = canvas;
@@ -114,7 +114,7 @@ export class ArenaRender {
     }
   }
 
-  setLang(lang) { this.lang = lang === 'en' ? 'en' : 'zh'; }
+  setLang() { this.lang = 'pt-BR'; }
 
   frame(dt, snap, extra = {}) {
     if (!snap) return;
