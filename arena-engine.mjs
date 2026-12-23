@@ -57,11 +57,11 @@ export function hueOf(name) {
 }
 
 const GIFTS = [
-  { key: 'rocket', words: ['火箭', 'rocket', '跑车', 'car', '嘉年华', 'castle', '飞机', '游艇'] },
-  { key: 'rose', words: ['玫瑰', 'rose', '花', 'flower'] },
-  { key: 'beer', words: ['啤酒', 'beer', '酒'] },
-  { key: 'lollipop', words: ['棒棒糖', 'lollipop', '糖', 'candy'] },
-  { key: 'heart', words: ['小心心', '爱心', 'heart', '心'] }
+  { key: 'rocket', words: ['foguete', 'rocket', 'carro', 'car', 'castelo', 'avião', 'iate'] },
+  { key: 'rose', words: ['rosa', 'rose', 'flor', 'flower'] },
+  { key: 'beer', words: ['cerveja', 'beer'] },
+  { key: 'lollipop', words: ['pirulito', 'lollipop', 'doce', 'candy'] },
+  { key: 'heart', words: ['coração', 'coracao', 'heart'] }
 ];
 
 export function giftKeyOf(raw) {
@@ -147,7 +147,7 @@ export class Arena {
       if (this.time - a.diedAt < this.cfg.reviveCooldownMs / 1000) return { accepted: false, reason: 'cooldown' };
       a.alive = true; a.mass = BASE_MASS; a.killedBy = '';
       a.x = this.#randX(); a.y = this.#randY();
-      this.#push('revive', `✨ ${name} 又回来了`, { name });
+      this.#push('revive', `✨ ${name} voltou à arena`, { name });
       this.#ev('revive', { name });
       this.#fx('spawn', { name });
     }
@@ -177,10 +177,10 @@ export class Arena {
       const add = (this.cfg.giftMass[key] ?? this.cfg.giftMass.other) * amount;
       a.gifts += amount; this.stats.gifts += amount;
       this.#grow(a, add, 'gift');
-      this.#push('gift', `🎁 ${name} 送出 ${amount} 个${ev.raw || ev.gift || '礼物'}，体型 +${Math.round(add)}`, { name });
+      this.#push('gift', `🎁 ${name} enviou ${amount} × ${ev.raw || ev.gift || 'presente'} · tamanho +${Math.round(add)}`, { name });
       this.#fx('gift', { name, hue: a.hue });
       this.#ev('gift', { name, key, add });
-      if (add >= 200) this.#push('headline', `🌟 ${name} 送出${ev.raw || '大礼物'}，全图瞩目`, { name });
+      if (add >= 200) this.#push('headline', `🌟 ${name} enviou ${ev.raw || 'um grande presente'} · destaque na arena`, { name });
       return { accepted: true, gift: key };
     }
     return { accepted: false };
@@ -211,7 +211,7 @@ export class Arena {
       peak: BASE_MASS
     };
     this.avatars.set(name, a);
-    this.#push('join', `👋 ${name} 进场了`, { name });
+    this.#push('join', `👋 ${name} entrou na arena`, { name });
     this.#ev('join', { name });
     this.#fx('spawn', { name });
     return a;
@@ -398,7 +398,7 @@ export class Arena {
     prey.diedAt = this.time;
     prey.killedBy = predator.name;
     this.stats.peak = Math.max(this.stats.peak, predator.mass);
-    this.#push('eat', `💀 ${predator.name} 吞掉了 ${prey.name}（体型 ${Math.round(predator.mass)}）`, { name: predator.name });
+    this.#push('eat', `💀 ${predator.name} engoliu ${prey.name} (tamanho ${Math.round(predator.mass)})`, { name: predator.name });
     this.#fx('eat', { x: prey.x, y: prey.y, hue: prey.hue, name: predator.name });
     this.#ev('eat', { predator: predator.name, prey: prey.name });
   }
@@ -425,7 +425,7 @@ export class Arena {
     this.king = top.name;
     if (top.mass > BASE_MASS * 8 && this.time - this.lastKingAt > 45) {
       this.lastKingAt = this.time;
-      this.#push('king', `👑 当前王者：${top.name}（体型 ${Math.round(top.mass)}）`, { name: top.name });
+      this.#push('king', `👑 Líder atual: ${top.name} (tamanho ${Math.round(top.mass)})`, { name: top.name });
     }
   }
 
@@ -438,7 +438,7 @@ export class Arena {
     this.pace = 1;
     this.king = '';
     this.lastKingAt = -99;
-    this.#push('clear', `🧹 清屏：移除了 ${count} 个头像`, {});
+    this.#push('clear', `🧹 Arena limpa: ${count} avatares removidos`, {});
     this.#fx('clear', {});
     return count;
   }
