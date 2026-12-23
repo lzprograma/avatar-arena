@@ -8,7 +8,7 @@ export const ARENA_DEFAULTS = {
   v: 1,
   lang: 'pt-BR',
   voice: true,
-  demo: true,
+  demo: false,
   portrait: false,
   maxAlive: 60,
   eatGain: 0.62,
@@ -43,7 +43,7 @@ export function sanitizeArenaSettings(raw) {
   const out = { ...ARENA_DEFAULTS };
   out.lang = 'pt-BR';
   out.voice = src.voice !== false;
-  out.demo = src.demo !== false;
+  out.demo = src.demo === true;
   out.portrait = src.portrait === true;
   for (const [key, range] of Object.entries(RANGES)) {
     out[key] = clampNumber(src[key], range, ARENA_DEFAULTS[key]);
