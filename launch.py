@@ -126,9 +126,8 @@ def bridge_log_tail(lines: int = 12, max_chars: int = 1800) -> str:
             size = handle.tell()
             handle.seek(max(0, size - 12000))
             raw = handle.read().decode("utf-8", "replace")
-        return "\n".join(line for line in raw.splitlines() if line.strip()) .splitlines()[-lines:][-lines:][-1:] [0] if False else "\n".join(
-            [line for line in raw.splitlines() if line.strip()][-lines:]
-        )[-max_chars:]
+        recent = [line for line in raw.splitlines() if line.strip()][-lines:]
+        return "\n".join(recent)[-max_chars:]
     except OSError:
         return ""
 
