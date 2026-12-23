@@ -100,7 +100,10 @@ export function connectBridge({ onEvent, onStatus, onPeople } = {}) {
       return;
     }
 
-    socket.onopen = () => status("connecting", { url });
+    socket.onopen = () => {
+      clearTimeout(retryTimer);
+      status("connecting", { url });
+    };
     socket.onmessage = (message) => {
       let data;
       try { data = JSON.parse(message.data); } catch { return; }
