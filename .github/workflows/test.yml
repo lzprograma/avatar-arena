@@ -24,5 +24,5 @@ jobs:
       - name: JS 单元测试（引擎 / 局 / 设置 / 渲染 / 文案）
         run: node --test "arena-*.test.mjs"
 
-      - name: Python 测试（启动器 / 数据桥接入 / MIME）
-        run: python test_launch_windows.py
+      - name: Python tests (TikTok bridge and launcher)
+        run: python -m unittest test_launch_windows test_tiktok_bridge
