@@ -1,48 +1,31 @@
-# 更新日志
+# Histórico de alterações
 
-## v1.0.0（首个公开版本）
+## Versão de desenvolvimento — adaptação TikTok LIVE
 
-### 玩法
+### Integração com TikTok
 
-- 点赞进场、评论变大、礼物暴涨，大的吞掉小的
-- 同级相碰弹开；体型差 ≥15% 才能吞并，吸收 62% 质量
-- 防滚雪球：大号每秒衰减 + 质量上限 + 越大越慢
-- **衰减会一路压到 200**（旧版本掉到 300 就停止衰减，大号永远显得太大）；下限可在现场调参里改（默认 ×2=200，范围 100–250）
-- **一键清屏**：底部「🧹 清屏」移除地图上所有头像（换场/画面太乱时用，之后新互动照常进场）
-- 被吃掉后任意互动即可复活（2.5 秒冷却）
-- 追逃 AI（0 = 纯随机漂移，1 = 强烈追逃）
-- **互动越多节奏越快**：最近 6 秒互动量 → 节奏倍率（默认最多 ×1.9），平滑过渡、停手回落
-- **贴墙反弹重写**：法向消解 + 切向滑行 + 卡住自愈，不再堆积在角落
+- Removida a antiga ponte específica para Douyin.
+- Criada `bridge/tiktok_bridge.py`, usando a biblioteca comunitária TikTokLive.
+- Adicionados eventos de curtidas, comentários, presentes, entrada na LIVE e novos seguidores.
+- Adicionado envio de eventos por WebSocket local em `127.0.0.1:8765`.
+- Curtidas sem autor identificado são direcionadas ao personagem coletivo **Torcida da live**.
+- Adicionados diagnóstico, log local, conexão, reconexão e encerramento da ponte pelo inicializador.
 
-### 局与荣誉
+### Interface em português do Brasil
 
-- 每 10 分钟自动结算：王者 / 巨物 / 首杀 / 连吃王 / 复仇成功
-- 王者墙（localStorage）保留最近 20 局
-- 局倒计时、体型榜、事件流、播报日志
+- Removida a tela de QR code e o campo de número de sala Douyin.
+- Adicionado campo de perfil TikTok (`@usuário`) e controles de conectar, desconectar e diagnosticar.
+- Textos da interface, avisos do jogo, títulos das rodadas e narração definidos em pt-BR.
+- Mantido o motor de jogo, o Canvas 2D, a composição horizontal e o modo vertical 9:16.
 
-### 直播接入
+### Instalação e testes
 
-- **内置抖音数据桥**：`bridge/` 原样内置上游 MIT 项目（`douyin-bridge.mjs` + `bridge-ws.mjs`，commit `c3a21d4`），保留原作者版权声明 —— 下载本仓库即可接真实弹幕，不需要再装别的项目（只需 Node.js 18+）
-- 查找顺序：`ARENA_BRIDGE_DIR` → 内置 `bridge/` → 同级 `LiveApp/`（兼容老用法）
-- 页面内「直播连接（抖音）」面板：房间号 → 打开直播间窗口 → 开始抓取 / 停止抓取
-- 连上后自动发送 `set-room`，桥会跟着切房间
-- **退出程序时会自动结束采集器并关闭直播间窗口**（修掉"关掉窗口几秒后又自己弹出来"的孤儿进程问题）
-- **「停止抓取」会顺手清理上次异常退出留下的残留采集器**（只匹配本仓库内置桥，不会误杀头像打印机项目的桥）
-- 新增「**关闭直播间窗口**」按钮，手动收窗口不用满屏找
-- **「诊断」**：一键查看桥状态、直播间标签页 URL、采集器进程、日志最后几行
-- 25 秒无弹幕自动提示排查
-- `?demo=1` 强制演示模式（预览 / 录屏 / 截图）
+- Dependências Python: `TikTokLive==7.0.1` e `websockets`.
+- Inicializador atualizado para iniciar e encerrar a ponte Python.
+- Testes atualizados para validar a ponte TikTok, o inicializador e a localização pt-BR.
 
-### 体验
+> A integração TikTokLive é comunitária e não oficial. A conexão depende do protocolo de LIVE e de um serviço externo de assinatura; não há garantia de funcionamento permanente.
 
-- 横屏控制面板 + 竖屏 9:16 直播构图，OBS 窗口采集直接可用
-- 7 个现场调参滑杆，改完立即生效并自动保存
-- 中/EN 一键切换（文案集中在一张表里，不再复制第二份 HTML）
-- 欢迎 / 王者 / 称号语音播报（浏览器 TTS，只播大事）
-- 画面内常驻「虚拟场景 · AI 生成画面」合规标识
+## Versão herdada do projeto original
 
-### 工程
-
-- 45 个 JS 单测 + 29 个 Python 测试，GitHub Actions（Windows）自动跑
-- 纯前端 ES 模块 + 一个 Python 启动器：无构建、无 npm 依赖
-- 远端调试端口校验、Edge 配置目录占用检测、空跑采集器识别
+A implementação-base do Avatar Arena, incluindo motor, movimento, colisões, rodadas, renderização e estrutura de testes, foi preservada como ponto de partida para esta adaptação.
