@@ -136,7 +136,10 @@ async def run_bridge(username: str) -> None:
         LiveEndEvent,
     )
 
-    signing_key = os.environ.get("TIKTOK_SIGN_API_KEY", "").strip()
+    signing_key = (
+        os.environ.get("TIKTOK_SIGN_API_KEY", "").strip()
+        or os.environ.get("SIGN_API_KEY", "").strip()
+    )
     if signing_key:
         try:
             from TikTokLive.client.web.web_settings import WebDefaults
