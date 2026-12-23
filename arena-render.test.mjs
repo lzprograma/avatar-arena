@@ -35,11 +35,11 @@ test('世界等比缩放居中', () => {
   assert.ok(Math.abs((b.sx - a.sx) / (b.sy - a.sy) - WORLD.w / WORLD.h) < 0.01);
 });
 
-test('体型档位随质量升级', () => {
-  assert.equal(tierOf(100).label, '萌新');
-  assert.equal(tierOf(200).label, '壮实');
-  assert.equal(tierOf(400).label, '大块头');
-  assert.equal(tierOf(1200).label, '霸主');
+test('as categorias visuais evoluem com o tamanho', () => {
+  assert.equal(tierOf(100).label, 'Iniciante');
+  assert.equal(tierOf(200).label, 'Forte');
+  assert.equal(tierOf(400).label, 'Grandão');
+  assert.equal(tierOf(1200).label, 'Lenda');
 });
 
 test('连续 90 帧绘制不抛异常，且画了头像和文字', () => {
@@ -62,7 +62,7 @@ test('连续 90 帧绘制不抛异常，且画了头像和文字', () => {
 
 test('空场与空快照都不崩，并给出引导文案', () => {
   const { canvas, calls } = stubCanvas();
-  const view = new ArenaRender(canvas, { t: zh });
+  const view = new ArenaRender(canvas, { t: ptBR });
   view.resize(800, 450, 2);
   view.frame(1 / 60, null);
   const empty = new Arena({ seed: 1 }).snapshot();
