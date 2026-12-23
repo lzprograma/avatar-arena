@@ -6,7 +6,7 @@ import { t } from './arena-i18n.mjs';
 
 export const ARENA_DEFAULTS = {
   v: 1,
-  lang: 'zh',
+  lang: 'pt-BR',
   voice: true,
   demo: true,
   portrait: false,
@@ -41,7 +41,7 @@ const clampNumber = (value, [lo, hi], fallback) => {
 export function sanitizeArenaSettings(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   const out = { ...ARENA_DEFAULTS };
-  out.lang = src.lang === 'en' ? 'en' : 'zh';
+  out.lang = 'pt-BR';
   out.voice = src.voice !== false;
   out.demo = src.demo !== false;
   out.portrait = src.portrait === true;
@@ -73,7 +73,7 @@ export function applyArenaSettings(settings, arena, rounds) {
 // 面板：滑杆 + 开关，改动即时保存（与打印规则面板一致的交互习惯）
 export function renderArenaSettings(body, settings, save) {
   if (!body) return;
-  const lang = settings.lang || 'zh';
+  const lang = 'pt-BR';
   body.replaceChildren();
 
   const row = (label, input) => {
