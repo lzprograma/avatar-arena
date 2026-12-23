@@ -242,7 +242,7 @@ function renderEvents() {
     body.textContent = ev.type === 'like' ? `${ev.name} +${ev.count || 1}`
       : ev.type === 'gift' ? `${ev.name} ${ev.raw || ''}`
       : ev.type === 'join' ? `${ev.name}`
-      : `${ev.name}：${ev.text || ''}`;
+      : `${ev.name}: ${ev.text || ''}`;
     row.append(tag, body);
     box.append(row);
   }
@@ -627,7 +627,7 @@ setInterval(() => {
 const params = new URLSearchParams(location.search);
 if (params.get('portrait') === '1') settings.portrait = true;
 settings.lang = 'pt-BR';
-demo.quiet = FORCED_DEMO ? false : (bridgeState.state === 'live' || !settings.demo);
+demo.quiet = FORCED_DEMO ? false : (bridgeState.state === 'live' || bridgeState.state === 'connecting' || !settings.demo);
 applyI18n();
 applyOrientation();
 renderPanelSettings();
