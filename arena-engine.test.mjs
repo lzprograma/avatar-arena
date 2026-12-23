@@ -91,12 +91,12 @@ test('半径随质量单调增长', () => {
   assert.ok(radiusOf(BASE_MASS * 25) > radiusOf(BASE_MASS * 4));
 });
 
-test('礼物分档：火箭 > 玫瑰 > 啤酒 > 小心心 > 未知', () => {
-  assert.equal(giftKeyOf('火箭'), 'rocket');
-  assert.equal(giftKeyOf('Rose'), 'rose');
-  assert.equal(giftKeyOf('啤酒'), 'beer');
-  assert.equal(giftKeyOf('小心心'), 'heart');
-  assert.equal(giftKeyOf('没见过的礼物'), 'other');
+test('categorias de presentes: foguete > rosa > cerveja > coração > desconhecido', () => {
+  assert.equal(giftKeyOf('Foguete'), 'rocket');
+  assert.equal(giftKeyOf('Rosa'), 'rose');
+  assert.equal(giftKeyOf('Cerveja'), 'beer');
+  assert.equal(giftKeyOf('Coração'), 'heart');
+  assert.equal(giftKeyOf('Presente desconhecido'), 'other');
   assert.ok(DEFAULTS.giftMass.rocket > DEFAULTS.giftMass.rose);
   assert.ok(DEFAULTS.giftMass.rose > DEFAULTS.giftMass.beer);
   assert.ok(DEFAULTS.giftMass.beer > DEFAULTS.giftMass.heart);
@@ -128,7 +128,7 @@ test('礼物比评论涨得多（礼物只是“更快”）', () => {
   const a = fresh();
   a.feed({ type: 'like', name: '土豪' });
   const base = a.snapshot().alive[0].mass;
-  a.feed({ type: 'gift', name: '土豪', raw: '玫瑰', gift: 'other', count: 1 });
+  a.feed({ type: 'gift', name: '土豪', raw: 'Rosa', gift: 'other', count: 1 });
   const afterGift = a.snapshot().alive[0].mass - base;
   assert.equal(afterGift, DEFAULTS.giftMass.rose);
   assert.ok(afterGift > DEFAULTS.commentMass);
@@ -180,7 +180,7 @@ test('大号会自然衰减，质量有上限', () => {
   for (let i = 0; i < 60; i++) a.tick(1 / 60);   // 1 秒
   assert.ok(big.mass < before, '大号应该慢慢缩水');
   // 上限
-  for (let i = 0; i < 200; i++) a.feed({ type: 'gift', name: '巨无霸', raw: '火箭', gift: 'other', count: 50 });
+  for (let i = 0; i < 200; i++) a.feed({ type: 'gift', name: '巨无霸', raw: 'Foguete', gift: 'other', count: 50 });
   assert.ok(big.mass <= maxMassOf(DEFAULTS));
 });
 
