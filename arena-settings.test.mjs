@@ -29,10 +29,10 @@ test('非数字 / 乱码参数回落到默认值', () => {
   assert.equal(s.smarts, ARENA_DEFAULTS.smarts);
 });
 
-test('语言只接受 zh / en', () => {
-  assert.equal(sanitizeArenaSettings({ lang: 'en' }).lang, 'en');
-  assert.equal(sanitizeArenaSettings({ lang: 'fr' }).lang, 'zh');
-  assert.equal(sanitizeArenaSettings({ lang: 'EN' }).lang, 'zh');
+test('a interface é fixada em português do Brasil', () => {
+  assert.equal(sanitizeArenaSettings({ lang: 'pt-BR' }).lang, 'pt-BR');
+  assert.equal(sanitizeArenaSettings({ lang: 'en' }).lang, 'pt-BR');
+  assert.equal(sanitizeArenaSettings({ lang: 'fr' }).lang, 'pt-BR');
 });
 
 test('布尔开关可关不可乱', () => {
