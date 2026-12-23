@@ -1,5 +1,6 @@
-# Requisitos para executar o Avatar Arena no Windows.
-# O modo navegador também usa a ponte TikTok quando o Python está instalado.
+# Avatar Arena — dependências Python
+# Python 3.10 ou superior.
+# TikTokLive é uma biblioteca comunitária e não oficial para eventos de LIVE.
 pywebview>=4.4
 TikTokLive==7.0.1
 websockets>=13,<16
