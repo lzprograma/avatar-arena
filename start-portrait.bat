@@ -2,8 +2,8 @@
 chcp 65001 >nul
 setlocal
 cd /d "%~dp0"
-title Avatar Arena - Portrait (OBS)
-rem 竖屏窗口，方便 OBS 窗口采集 / 第二块屏
+title Avatar Arena - Vertical para OBS
+rem Janela vertical 9:16 para captura no OBS.
 where python >nul 2>nul
 if not errorlevel 1 (
     python launch.py --portrait
@@ -16,5 +16,5 @@ if not errorlevel 1 (
     if errorlevel 1 pause
     exit /b
 )
-echo Python 3 is required.
+echo Python 3.10 ou superior e necessario.
 pause
