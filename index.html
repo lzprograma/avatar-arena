@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>头像大乱斗 · Avatar Battle Royale</title>
+<title>Avatar Arena — Jogo interativo para TikTok LIVE</title>
 <style>
   :root{--bg:#0c0e13;--panel:#161a22;--panel2:#1d222c;--line:#2a303c;--text:#f2ece0;--muted:#98a2b3;--accent:#ffb457;--hot:#ff4d6d;--ok:#7ee7c7}
   *{box-sizing:border-box}html,body{height:100%}
   body{margin:0;background:radial-gradient(1100px 600px at 70% -10%,#1a2230,#0c0e13 62%);color:var(--text);
-       font:14px/1.5 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;display:flex;flex-direction:column}
+       font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column}
   header{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
   .brand{font-size:17px;font-weight:800;letter-spacing:.3px}
   .brand small{font-weight:400;color:var(--muted);margin-left:8px;font-size:12px}
@@ -98,13 +98,13 @@
   <section class="stage-wrap">
     <div class="stage" id="stage"><canvas id="arena"></canvas></div>
     <div class="dock">
-      <input id="say" maxlength="60" data-i18n-ph="dock.placeholder" placeholder="以「我」的身份发弹幕（评论 = 变大），回车发送">
+      <input id="say" maxlength="60" data-i18n-ph="dock.placeholder" placeholder="Simular comentário no jogo (não envia mensagem ao TikTok)…">
       <button class="primary" id="btnSay" data-i18n="dock.send">发弹幕</button>
       <button id="btnLike" data-i18n="dock.like">点赞 ×10</button>
-      <button data-gift="小心心">💗</button>
-      <button data-gift="啤酒">🍺</button>
-      <button data-gift="玫瑰">🌹</button>
-      <button data-gift="火箭">🚀</button>
+      <button data-gift="Coração" title="Simular presente: coração">💗</button>
+      <button data-gift="Cerveja" title="Simular presente: cerveja">🍺</button>
+      <button data-gift="Rosa" title="Simular presente: rosa">🌹</button>
+      <button data-gift="Foguete" title="Simular presente: foguete">🚀</button>
       <button id="btnJoin" data-i18n="dock.join">＋ 新观众进场</button>
       <button id="btnDemo" data-i18n="btn.demoOn">演示模式：开</button>
       <button id="btnClear" data-i18n="dock.clear">🧹 清屏</button>
@@ -113,17 +113,16 @@
   </section>
 
   <aside>
-    <h2 data-i18n="bridge.title">直播连接（抖音）</h2>
+    <h2 data-i18n="bridge.title">Conexão com TikTok LIVE</h2>
     <div class="card live">
-      <input id="room" maxlength="120" data-i18n-ph="bridge.roomPh" placeholder="直播间号或整条链接（回车保存）">
+      <input id="username" maxlength="120" data-i18n-ph="bridge.userPh" placeholder="@seucanal ou link do perfil do TikTok">
       <div class="live-btns">
-        <button id="btnOpenLive" data-i18n="bridge.open">打开直播间窗口</button>
-        <button id="btnStartBridge" class="primary" data-i18n="bridge.start">开始抓取</button>
-        <button id="btnStopBridge" data-i18n="bridge.stop">停止抓取</button>
-      <button id="btnCloseLive" data-i18n="bridge.closeLive">关闭直播间窗口</button>
-        <button id="btnDiag" data-i18n="bridge.diag">诊断</button>
+        <button id="btnStartBridge" class="primary" data-i18n="bridge.connect">Conectar à LIVE</button>
+        <button id="btnStopBridge" data-i18n="bridge.stop">Desconectar</button>
+        <button id="btnDiag" data-i18n="bridge.diag">Diagnóstico</button>
       </div>
       <div class="live-hint" id="liveHint"></div>
+      <div class="help" data-i18n="bridge.note"></div>
     </div>
 
     <h2 data-i18n="panel.round">本局</h2>
@@ -239,7 +238,7 @@ function renderEvents() {
     row.className = 'ev ' + ev.type;
     const tag = document.createElement('span');
     tag.className = 'tag';
-    tag.textContent = ({ like: '赞', comment: '评', gift: '礼', join: '进', eat: '吃' })[ev.type] || '进';
+    tag.textContent = ({ like: "Curtida", comment: "Comentário", gift: "Presente", join: "Entrou", eat: "Eliminação", follow: "Seguiu" })[ev.type] || "Evento";
     const body = document.createElement('span');
     body.textContent = ev.type === 'like' ? `${ev.name} +${ev.count || 1}`
       : ev.type === 'gift' ? `${ev.name} ${ev.raw || ''}`
@@ -409,7 +408,7 @@ $('btnOrientation').addEventListener('click', () => {
 });
 
 // ---------- 互动 ----------
-const ME = '我';
+const ME = 'Eu';
 const demoOn = () => settings.demo;
 function ensureMe() {
   if (!arena.avatars.get(ME)?.alive) arena.feed({ type: 'like', name: ME, count: 1 });
@@ -470,15 +469,7 @@ $('btnRecord').addEventListener('click', () => {
   render.toast(tr('toast.king', { name: top.name, mass: Math.round(top.mass) }), 'king', 5);
   if (speech.enabled) speech.king(top.name, Math.round(top.mass));
 });
-$('btnLang').addEventListener('click', () => {
-  settings.lang = settings.lang === 'zh' ? 'en' : 'zh';
-  saveSettings();
-  applyI18n();
-  renderPanelSettings();
-  renderEvents();
-  renderHall();
-  renderRank(arena.snapshot());
-});
+// A interface é mantida em português do Brasil.
 
 // ---------- 调参面板 ----------
 function renderPanelSettings() {
@@ -489,147 +480,154 @@ function renderPanelSettings() {
   });
 }
 
-// ---------- 数据桥 ----------
-// ?demo=1：强制演示模式（截图、录屏、没有数据桥时预览用）
-const FORCED_DEMO = new URLSearchParams(location.search).get('demo') === '1';
-let bridgeState = { state: 'offline' };
-let savedRoomId = '';
-try { savedRoomId = String(localStorage.getItem('arenaRoom') || '').replace(/\D/g, '').slice(0, 25); } catch { /* 忽略 */ }
-const link = FORCED_DEMO
-  ? { stop() {}, reconnect() {}, setRoom() {} }
-  : connectBridge({
-  room: savedRoomId,
-  onEvent(ev) {
-    arena.feed(ev);
-    pushEvent(ev);
-    lastEventAt = Date.now();
-    noEventWarned = false;
-    if (ev.avatar) render.avatar(ev.name, ev.avatar);
-    if (ev.type === 'join') {
-      render.toast(tr('toast.welcome', { name: ev.name }), 'join', 3.5);
-      if (speech.enabled) speech.welcome(ev.name);
-    }
-  },
-  onPeople(people) {
-    for (const p of people.slice(0, 12)) if (p?.avatar) render.avatar(p.name, p.avatar);
-  },
-  onStatus(s) {
-    bridgeState = s;
-    const live = s.state === 'live';
-    $('bridgeDot').classList.toggle('on', live);
-    $('bridgeState').textContent = live ? tr('badge.bridgeOn') : s.state === 'connecting' ? tr('badge.bridgeConnecting') : tr('badge.bridge');
-    demo.quiet = FORCED_DEMO ? false : (live || !settings.demo);
-    if (live) liveHint(tr('bridge.startOk'), 'ok');
-    applyI18n();
-  }
-});
-
-// ---------- 直播连接（抖音）：房间号 → 直播间窗口 → 数据桥 ----------
-const ROOM_KEY = 'arenaRoom';
-function liveHint(text, kind = '') {
-  const box = $('liveHint');
-  box.textContent = text;
-  box.className = 'live-hint' + (kind ? ' ' + kind : '');
-}
-function currentRoom() {
-  return String($('room').value || '').replace(/\D/g, '').slice(0, 25);
-}
-async function api(path) {
-  const response = await fetch(path, { signal: AbortSignal.timeout(20000) });
-  return response.json().catch(() => ({ ok: false, error: 'bad response' }));
-}
-function rememberRoom() {
-  try { localStorage.setItem(ROOM_KEY, currentRoom()); } catch { /* 忽略 */ }
-  // 数据桥已连上时立刻切房间，避免它还在采上一个直播间
-  if (currentRoom()) link.setRoom(currentRoom());
-  liveHint(currentRoom() ? `直播间：${currentRoom()}` : tr('bridge.idle'));
-}
-
-$('room').addEventListener('change', rememberRoom);
-$('room').addEventListener('keydown', (e) => { if (e.key === 'Enter') rememberRoom(); });
-
-$('btnOpenLive').addEventListener('click', async () => {
-  if (!currentRoom()) return liveHint(tr('bridge.needRoom'), 'warn');
-  rememberRoom();
-  liveHint('正在打开直播间窗口…');
-  const result = await api('/__open-live?room=' + currentRoom() + '&portrait=' + (settings.portrait ? 1 : 0));
-  if (!result.ok) return liveHint(tr('bridge.error', { msg: result.error || '' }), 'warn');
-  liveHint(result.already ? tr('bridge.openAlready') : tr('bridge.openOk'), 'ok');
-});
-
-$('btnStartBridge').addEventListener('click', async () => {
-  if (!currentRoom()) return liveHint(tr('bridge.needRoom'), 'warn');
-  rememberRoom();
-  liveHint('正在启动数据桥…');
-  const result = await api('/__start-bridge?room=' + currentRoom());
-  if (!result.ok) {
-    const message = result.error === '请先点「打开直播间窗口」并完成登录，再开始抓取'
-      ? result.error
-      : (result.error || '');
-    return liveHint(tr('bridge.error', { msg: message }), 'warn');
-  }
-  liveHint(tr('bridge.startOk'), 'ok');
-  link.reconnect();   // 立刻重连，不用等 3 秒轮询
-});
-
-$('btnStopBridge').addEventListener('click', async () => {
-  // force=1：连"上次异常退出留下的残留采集器"一起清掉，否则它会一直把直播间窗口开回来
-  const result = await api('/__stop-bridge?force=1');
-  const killed = Array.isArray(result.killed) ? result.killed.length : 0;
-  liveHint(result.ok ? tr('bridge.stopOk', { n: killed }) : tr('bridge.error', { msg: result.error || '' }), result.ok ? '' : 'warn');
-});
-
-$('btnCloseLive').addEventListener('click', async () => {
-  const result = await api('/__close-live');
-  liveHint(result.ok ? tr('bridge.closeOk') : tr('bridge.error', { msg: result.error || '' }), result.ok ? '' : 'warn');
-});
-
-$('btnDiag').addEventListener('click', async () => {
-  liveHint('诊断中…');
-  try {
-    const d = await api('/__diag');
-    const bridgeText = d.bridge?.ok ? `已连接 ${d.bridge.url}（房间 ${d.bridge.room || '未知'}）` : '未连接';
-    const win = d.liveWindow || {};
-    const windowText = !win.listening ? '未打开（远程调试端口没监听）'
-      : (win.pages?.length ? win.pages.join('\n    ') : '端口在，但读不到标签页');
-    const procText = d.bridgeRunning ? '运行中' : '未由本页面启动';
-    const log = d.logTail || '（没有日志）';
-    liveHint(tr('bridge.diagHint', { bridge: bridgeText, window: windowText, proc: procText, log }), d.bridge?.ok ? 'ok' : 'warn');
-  } catch (error) {
-    liveHint(tr('bridge.error', { msg: String(error && error.message || error) }), 'warn');
-  }
-});
-
-// 采集器连上了但迟迟没有弹幕 → 主动提示排查（这是最常见的"没反应"）
+// ---------- Conexão com TikTok LIVE ----------
+const FORCED_DEMO = new URLSearchParams(location.search).get("demo") === "1";
+const USER_KEY = "arenaTikTokUser";
+let bridgeState = { state: "offline" };
 let lastEventAt = Date.now();
 let noEventWarned = false;
+
+const link = FORCED_DEMO
+  ? { stop() {}, reconnect() {} }
+  : connectBridge({
+      onEvent(ev) {
+        arena.feed(ev);
+        pushEvent(ev);
+        lastEventAt = Date.now();
+        noEventWarned = false;
+        if (ev.avatar) render.avatar(ev.name, ev.avatar);
+        if (ev.type === "join" || ev.type === "follow") {
+          render.toast(tr("toast.welcome", { name: ev.name }), "join", 3.5);
+          if (speech.enabled) speech.welcome(ev.name);
+        }
+      },
+      onPeople(people) {
+        for (const person of people.slice(0, 60)) {
+          if (person?.name && person?.avatar) render.avatar(person.name, person.avatar);
+        }
+      },
+      onStatus(state) {
+        bridgeState = state;
+        const live = state.state === "live";
+        const connecting = state.state === "connecting";
+        $("bridgeDot").classList.toggle("on", live);
+        $("bridgeState").textContent = live
+          ? tr("badge.bridgeOn")
+          : connecting
+            ? tr("badge.bridgeConnecting")
+            : state.state === "error"
+              ? tr("badge.error")
+              : tr("badge.bridge");
+        demo.quiet = live || !settings.demo;
+        if (live) liveHint(tr("bridge.connected"), "ok");
+        else if (state.state === "error") {
+          liveHint(tr("bridge.error", { msg: state.error || "Verifique o perfil e tente novamente." }), "warn");
+        } else if (connecting) {
+          liveHint(tr("bridge.connecting"));
+        }
+        applyI18n();
+      }
+    });
+
+function liveHint(message, kind = "") {
+  const box = $("liveHint");
+  box.textContent = message;
+  box.className = "live-hint" + (kind ? " " + kind : "");
+}
+
+function currentUsername() {
+  return String($("username").value || "").trim();
+}
+
+async function api(path) {
+  try {
+    const response = await fetch(path, { signal: AbortSignal.timeout(20000) });
+    return await response.json();
+  } catch (error) {
+    return { ok: false, error: String(error?.message || error) };
+  }
+}
+
+function rememberUsername() {
+  const username = currentUsername();
+  try { localStorage.setItem(USER_KEY, username); } catch { /* Armazenamento local opcional. */ }
+}
+
+$("username").addEventListener("change", rememberUsername);
+$("username").addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    rememberUsername();
+    $("btnStartBridge").click();
+  }
+});
+
+$("btnStartBridge").addEventListener("click", async () => {
+  if (!currentUsername()) return liveHint(tr("bridge.needUser"), "warn");
+  rememberUsername();
+  liveHint(tr("bridge.connecting"));
+  const result = await api("/__start-bridge?username=" + encodeURIComponent(currentUsername()));
+  if (!result.ok) {
+    return liveHint(tr("bridge.error", { msg: result.error || "Erro desconhecido." }), "warn");
+  }
+  liveHint(tr("bridge.startOk"), "ok");
+  link.reconnect();
+});
+
+$("btnStopBridge").addEventListener("click", async () => {
+  const result = await api("/__stop-bridge");
+  liveHint(result.ok ? tr("bridge.stopOk") : tr("bridge.error", { msg: result.error || "Erro desconhecido." }),
+    result.ok ? "" : "warn");
+});
+
+$("btnDiag").addEventListener("click", async () => {
+  liveHint("Verificando a conexão…");
+  const data = await api("/__diag");
+  if (data.error) return liveHint(tr("bridge.error", { msg: data.error }), "warn");
+  const stateText = data.portListening ? "WebSocket local ativo" : "ponte desligada";
+  const processText = data.bridgeRunning ? "em execução" : "não iniciado por esta janela";
+  const dependencyText = data.dependencies?.ready ? "instaladas" : "instalação pendente";
+  liveHint(tr("bridge.diagHint", {
+    bridge: stateText,
+    username: data.username || currentUsername() || "não informado",
+    proc: processText,
+    deps: dependencyText,
+    log: data.logTail || "Ainda não há registros."
+  }), data.portListening ? "ok" : "warn");
+});
+
 setInterval(() => {
-  if (bridgeState.state !== 'live' || document.hidden) return;
+  if (bridgeState.state !== "live" || document.hidden) return;
   if (Date.now() - lastEventAt < 25000 || noEventWarned) return;
   noEventWarned = true;
-  liveHint(tr('bridge.noEvents'), 'warn');
+  liveHint(tr("bridge.noEvents"), "warn");
 }, 5000);
 
-// 打开页面时回填上次的房间号，并显示数据桥查找结果
 (async () => {
   try {
-    const saved = localStorage.getItem(ROOM_KEY) || '';
-    if (saved) $('room').value = saved;
-  } catch { /* 忽略 */ }
-  if (FORCED_DEMO) { liveHint(tr('bridge.forcedDemo'), ''); return; }
-  try {
-    const status = await api('/__bridge-status');
-    if (!status.bridgeFound) liveHint(tr('bridge.noProject'), 'warn');
-    else if (status.ok) liveHint(tr('bridge.startOk'), 'ok');
-    else liveHint(tr('bridge.idle'));
-  } catch { liveHint(tr('bridge.idle')); }
+    const saved = localStorage.getItem(USER_KEY) || "";
+    if (saved) $("username").value = saved;
+  } catch { /* Armazenamento local opcional. */ }
+
+  if (FORCED_DEMO) {
+    liveHint(tr("bridge.forcedDemo"));
+    return;
+  }
+
+  const status = await api("/__bridge-status");
+  if (!status.dependencies?.ready) liveHint(tr("bridge.missingDeps"), "warn");
+  else if (status.ok) {
+    liveHint(tr("bridge.startOk"));
+    link.reconnect();
+  } else {
+    liveHint(tr("bridge.idle"));
+  }
 })();
 
 // ---------- 启动 ----------
-// 支持 OBS / 场景窗口直接带参打开：arena.html?portrait=1&lang=en
+// Suporta abertura direta em formato vertical para captura no OBS: index.html?portrait=1
 const params = new URLSearchParams(location.search);
 if (params.get('portrait') === '1') settings.portrait = true;
-if (params.get('lang') === 'en') settings.lang = 'en';
+settings.lang = 'pt-BR';
 demo.quiet = FORCED_DEMO ? false : (bridgeState.state === 'live' || !settings.demo);
 applyI18n();
 applyOrientation();
