@@ -375,6 +375,7 @@ def main():
     page = url + "index.html" + ("?portrait=1" if orient.startswith("portrait") else "")
     try:
         if args.server_only:
+            print(f"Servidor local iniciado em {url}", flush=True)
             threading.Event().wait()
         else:
             import webview
