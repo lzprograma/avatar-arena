@@ -5,7 +5,7 @@ import { Arena, WORLD } from './arena-engine.mjs';
 import { ArenaRender, fitOf, project, tierOf } from './arena-render.mjs';
 import { t } from './arena-i18n.mjs';
 
-const zh = (k, v) => t('zh', k, v);
+const ptBR = (key, values) => t('pt-BR', key, values);
 
 const METHODS = ['clearRect', 'save', 'restore', 'setTransform', 'fillRect', 'strokeRect', 'beginPath',
   'closePath', 'moveTo', 'lineTo', 'arc', 'ellipse', 'roundRect', 'fill', 'stroke', 'clip',
@@ -45,9 +45,9 @@ test('体型档位随质量升级', () => {
 test('连续 90 帧绘制不抛异常，且画了头像和文字', () => {
   const arena = new Arena({ seed: 3, smarts: 0 });
   for (const n of ['甲', '乙', '丙', '丁']) arena.feed({ type: 'like', name: n, count: 2 });
-  arena.feed({ type: 'gift', name: '甲', raw: '火箭', gift: 'other', count: 1 });
+  arena.feed({ type: 'gift', name: '甲', raw: 'Foguete', gift: 'other', count: 1 });
   const { canvas, calls } = stubCanvas();
-  const view = new ArenaRender(canvas, { t: zh });
+  const view = new ArenaRender(canvas, { t: ptBR });
   view.resize(1280, 720, 1);
   view.toast('👋 欢迎 甲 进入直播间', 'join', 4);
   for (let i = 0; i < 90; i++) {
