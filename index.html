@@ -217,7 +217,7 @@ function applyI18n() {
   $('btnVoice').classList.toggle('on', settings.voice);
   $('btnDemo').textContent = tr(settings.demo ? 'btn.demoOn' : 'btn.demoOff');
   $('btnDemo').classList.toggle('on', !settings.demo);
-  $('modeBadge').textContent = bridgeState.state === 'live' ? tr('badge.live') : tr('badge.demo');
+  $('modeBadge').textContent = bridgeState.state === 'live' ? tr('badge.live') : (settings.demo || FORCED_DEMO ? tr('badge.demo') : tr('badge.waiting'));
   render.setLang(settings.lang);
   speech.setLang(settings.lang);
 }
