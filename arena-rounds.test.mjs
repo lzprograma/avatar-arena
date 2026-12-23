@@ -84,7 +84,7 @@ test('没有真人时结算不崩，也不产生假王者', () => {
   assert.equal(rm.hall.length, 0);
 });
 
-test('称号表里每个键都有中英标签', () => {
+test('todos os títulos possuem texto em português', () => {
   for (const [key, label] of Object.entries(TITLES)) {
     assert.ok(label['pt-BR'], key + ' precisa de título em português');
   }
