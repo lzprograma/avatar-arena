@@ -42,25 +42,25 @@ test('as categorias visuais evoluem com o tamanho', () => {
   assert.equal(tierOf(1200).label, 'Lenda');
 });
 
-test('连续 90 帧绘制不抛异常，且画了头像和文字', () => {
+test('90 quadros são renderizados sem erro e exibem avatares e textos', () => {
   const arena = new Arena({ seed: 3, smarts: 0 });
   for (const n of ['甲', '乙', '丙', '丁']) arena.feed({ type: 'like', name: n, count: 2 });
   arena.feed({ type: 'gift', name: '甲', raw: 'Foguete', gift: 'other', count: 1 });
   const { canvas, calls } = stubCanvas();
   const view = new ArenaRender(canvas, { t: ptBR });
   view.resize(1280, 720, 1);
-  view.toast('👋 欢迎 甲 进入直播间', 'join', 4);
+  view.toast('👋 Pessoa entrou na LIVE', 'join', 4);
   for (let i = 0; i < 90; i++) {
     arena.tick(1 / 60);
     view.spawnEffects(arena.takeEffects());
     view.frame(1 / 60, arena.snapshot());
   }
-  assert.ok(calls.length > 400, `绘制调用过少: ${calls.length}`);
-  assert.ok(calls.some(([n]) => n === 'fillText'), '没画文字');
-  assert.ok(calls.some(([n]) => n === 'arc'), '没画头像');
+  assert.ok(calls.length > 400, `Poucas operações de desenho: ${calls.length}`);
+  assert.ok(calls.some(([n]) => n === 'fillText'), 'O texto não foi desenhado.');
+  assert.ok(calls.some(([n]) => n === 'arc'), 'O avatar não foi desenhado.');
 });
 
-test('空场与空快照都不崩，并给出引导文案', () => {
+test('arena vazia e instantâneo vazio exibem uma orientação sem erros', () => {
   const { canvas, calls } = stubCanvas();
   const view = new ArenaRender(canvas, { t: ptBR });
   view.resize(800, 450, 2);
@@ -69,5 +69,5 @@ test('空场与空快照都不崩，并给出引导文案', () => {
   calls.length = 0;
   view.frame(1 / 60, empty);
   const texts = calls.filter(([n]) => n === 'fillText').map(([, a]) => a[0]);
-  assert.ok(texts.some((t) => String(t).includes('空')));
+  assert.ok(texts.some((text) => String(text).toLowerCase().includes('vazia')));
 });
