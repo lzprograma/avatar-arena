@@ -114,7 +114,7 @@ export class Arena {
     if (this.eventMarks.length > 400) this.eventMarks.splice(0, this.eventMarks.length - 400);
   }
 
-  // ---- 事件入口（schema 与 douyin-bridge 对齐）------------------------------
+  // ---- Entrada de eventos (formato independente da plataforma) ----------------
   feed(ev = {}) {
     const type = String(ev.type || '');
     const KNOWN = ['join', 'like', 'comment', 'gift', 'follow'];
