@@ -83,17 +83,13 @@ test('衰减下限也在合法区间内被夹住', () => {
   assert.equal(ARENA_DEFAULTS.decayTo * 100, 200);
 });
 
-test('文案：变量替换与缺键回落', () => {
-  assert.match(t('zh', 'toast.welcome', { name: '小明' }), /小明/);
-  assert.match(t('en', 'toast.welcome', { name: 'Amy' }), /Amy/);
-  assert.equal(t('zh', '不存在的键'), '不存在的键');
-  assert.equal(t('fr', 'app.title'), STRINGS.zh['app.title']);
-  // 缺变量时保留占位符，而不是显示 undefined
-  assert.match(t('zh', 'toast.welcome'), /\{name\}/);
+test('textos pt-BR aceitam variáveis e chaves ausentes', () => {
+  assert.match(t('pt-BR', 'toast.welcome', { name: 'Luna' }), /Luna/);
+  assert.equal(t('pt-BR', 'chave.inexistente'), 'chave.inexistente');
+  assert.match(t('pt-BR', 'toast.welcome'), /\{name\}/);
 });
 
-test('中英两套文案键一致', () => {
-  const zh = Object.keys(STRINGS.zh).sort();
-  const en = Object.keys(STRINGS.en).sort();
-  assert.deepEqual(en, zh);
+test('existe somente a tabela pt-BR', () => {
+  assert.ok(STRINGS['pt-BR']);
+  assert.deepEqual(Object.keys(STRINGS), ['pt-BR']);
 });
