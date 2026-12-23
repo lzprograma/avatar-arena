@@ -176,6 +176,17 @@ const stage = $('stage');
 let settings = sanitizeArenaSettings((() => {
   try { return JSON.parse(localStorage.getItem(SETTINGS_KEY) || 'null'); } catch { return null; }
 })());
+// Migração de segurança: versões anteriores vinham com eventos simulados ligados.
+// Desliga apenas uma vez, preservando os demais ajustes; depois o usuário pode optar
+// por ativar a demonstração pelo painel.
+try {
+  const DEMO_MIGRATION_KEY = 'arenaTikTokDemoOptInV1';
+  if (localStorage.getItem(DEMO_MIGRATION_KEY) !== '1') {
+    settings.demo = false;
+    localStorage.setItem(DEMO_MIGRATION_KEY, '1');
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  }
+} catch { /* Armazenamento local opcional. */ }
 const saveSettings = () => {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* 隐私模式忽略 */ }
 };
@@ -408,7 +419,7 @@ $('btnOrientation').addEventListener('click', () => {
 
 // ---------- 互动 ----------
 const ME = 'Eu';
-const demoOn = () => FORCED_DEMO || settings.demo;
+const demoOn = () => settings.demo;
 function ensureMe() {
   if (!arena.avatars.get(ME)?.alive) arena.feed({ type: 'like', name: ME, count: 1 });
 }
@@ -608,7 +619,11 @@ setInterval(() => {
   } catch { /* Armazenamento local opcional. */ }
 
   if (FORCED_DEMO) {
+    settings.demo = true;
+    saveSettings();
     liveHint(tr("bridge.forcedDemo"));
+    applyI18n();
+    renderPanelSettings();
     return;
   }
 
