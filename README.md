@@ -150,4 +150,4 @@ A integração com TikTok LIVE deve ser testada em uma LIVE real; os testes auto
 
 Este repositório é um fork do projeto [Avatar Arena](https://github.com/abdusalam1/avatar-arena), de `abdusalam1`. O motor e a estrutura do jogo foram preservados e adaptados aqui para TikTok LIVE e português do Brasil.
 
-O código herdado do Avatar Arena é distribuído sob a licença MIT, conforme o arquivo `LICENSE`. A dependência TikTokLive é instalada separadamente do PyPI e mantém sua própria licença e condições; ela não foi copiada nem incorporada ao código deste repositório.
+O código herdado do Avatar Arena é distribuído sob a licença MIT, conforme o arquivo `LICENSE`. A dependência TikTokLive 7.0.1 declara licença **Modified AGPL-3.0** (com seções adicionais). Ela é instalada separadamente do PyPI, não foi copiada nem incorporada ao código deste repositório e mantém suas próprias obrigações. Antes de redistribuir ou oferecer uma versão como serviço, leia a licença completa da dependência.
