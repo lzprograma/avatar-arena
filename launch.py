@@ -12,6 +12,7 @@ import subprocess
 import sys
 import threading
 import time
+import webbrowser
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -368,6 +369,7 @@ def main():
     )
     parser.add_argument("--port", type=int, default=0)
     parser.add_argument("--server-only", action="store_true", help="inicia somente o servidor local")
+    parser.add_argument("--browser", action="store_true", help="abre no navegador padrão, sem pywebview")
     args = parser.parse_args()
 
     orient = args.orient or ("portrait" if args.portrait else "landscape")
@@ -377,19 +379,46 @@ def main():
         if args.server_only:
             print(f"Servidor local iniciado em {url}", flush=True)
             threading.Event().wait()
+        elif args.browser:
+            print("Abrindo o Avatar Arena no navegador padrão.", flush=True)
+            if not webbrowser.open(page, new=2):
+                print(f"Abra este endereço manualmente: {page}", flush=True)
+            print("Mantenha esta janela aberta. Pressione Ctrl+C para encerrar.", flush=True)
+            threading.Event().wait()
         else:
-            import webview
-            area_w, area_h = work_area()
-            width, height = window_size(area_w, area_h, orient)
-            webview.create_window(
-                "Avatar Arena — Arena de avatares",
-                page,
-                width=width,
-                height=height,
-                min_size=(560, 420),
-                background_color="#080a0e",
-            )
-            webview.start(gui="edgechromium", private_mode=False, storage_path=str(ROOT / ".arena-webview-profile"))
+            try:
+                import webview
+            except ImportError as exc:
+                print(f"pywebview não está instalado ({exc}).", flush=True)
+                print("Abrindo no navegador para que você possa usar o jogo sem instalar a janela desktop.", flush=True)
+                if not webbrowser.open(page, new=2):
+                    print(f"Abra este endereço manualmente: {page}", flush=True)
+                print("Mantenha esta janela aberta. Pressione Ctrl+C para encerrar.", flush=True)
+                threading.Event().wait()
+            else:
+                try:
+                    area_w, area_h = work_area()
+                    width, height = window_size(area_w, area_h, orient)
+                    webview.create_window(
+                        "Avatar Arena — Arena de avatares",
+                        page,
+                        width=width,
+                        height=height,
+                        min_size=(560, 420),
+                        background_color="#080a0e",
+                    )
+                    webview.start(
+                        gui="edgechromium",
+                        private_mode=False,
+                        storage_path=str(ROOT / ".arena-webview-profile"),
+                    )
+                except Exception as exc:
+                    print(f"Não foi possível abrir a janela desktop: {exc}", flush=True)
+                    print("Tentando abrir o Avatar Arena no navegador padrão.", flush=True)
+                    if not webbrowser.open(page, new=2):
+                        print(f"Abra este endereço manualmente: {page}", flush=True)
+                    print("Mantenha esta janela aberta. Pressione Ctrl+C para encerrar.", flush=True)
+                    threading.Event().wait()
     except KeyboardInterrupt:
         pass
     finally:
