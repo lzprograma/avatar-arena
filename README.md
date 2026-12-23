@@ -21,7 +21,7 @@ O TikTok pode enviar curtidas agrupadas sem informar quem as enviou. Quando isso
 
 - Windows 10 ou 11 recomendado.
 - Python **3.10 ou superior**.
-- Microsoft Edge WebView2 Runtime para a janela de aplicativo (normalmente já instalado no Windows 10/11).
+- Microsoft Edge WebView2 Runtime para a janela de aplicativo (normalmente já instalado no Windows 10/11). Se o `pywebview` não estiver instalado ou a janela desktop não abrir, o inicializador abre o jogo automaticamente no navegador padrão.
 - Conexão com a internet para receber os eventos do TikTok LIVE.
 - Uma LIVE pública ativa no perfil que será conectado.
 
@@ -41,6 +41,9 @@ python -m pip install -r requirements.txt
 
    - `start.bat` abre o modo horizontal.
    - `start-portrait.bat` abre a composição vertical 9:16 para captura no OBS.
+   - `python launch.py --browser` força a abertura no navegador, sem depender de `pywebview`.
+
+Se aparecer `No module named 'webview'`, atualize o fork para a versão mais recente. O inicializador atualizado abre o jogo no navegador automaticamente. Para instalar a janela desktop, execute `python -m pip install pywebview` usando o mesmo comando `python` que inicia o projeto.
 
 Não é preciso instalar Node.js nem configurar um projeto no TikTok Developers.
 
