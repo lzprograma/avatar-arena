@@ -1,5 +1,5 @@
-# GitHub Actions：跑单元测试（Windows，和实际运行环境一致）
-name: tests
+# GitHub Actions: testes automatizados no Windows
+name: testes
 
 on:
   push:
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: JS 单元测试（引擎 / 局 / 设置 / 渲染 / 文案）
+      - name: Testes JavaScript (motor, rodadas, configurações, renderização e textos)
         run: node --test "arena-*.test.mjs"
 
       - name: Python tests (TikTok bridge and launcher)
