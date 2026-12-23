@@ -129,7 +129,7 @@ Problemas comuns:
 
 ## Limitações e aviso importante
 
-A conexão usa [TikTokLive](https://pypi.org/project/TikTokLive/), uma biblioteca comunitária **não oficial**, baseada em engenharia reversa do protocolo de LIVE. Ela não é uma API oficial do TikTok, depende de um serviço externo de assinatura de conexão e pode parar de funcionar quando a plataforma alterar seus protocolos ou controles. O repositório fixa `TikTokLive==7.0.1` para tornar a instalação reproduzível; isso não é uma garantia de disponibilidade.
+A conexão usa [TikTokLive](https://pypi.org/project/TikTokLive/), uma biblioteca comunitária **não oficial**, baseada em engenharia reversa do protocolo de LIVE. Ela não é uma API oficial do TikTok e pode parar de funcionar quando a plataforma alterar seus protocolos ou controles. Por padrão, a biblioteca usa o serviço de assinatura hospedado **Euler Stream** (`api.eulerstream.com`); para salas públicas, uma chave própria não é necessária para começar, mas há limites de uso. Uma chave pode aumentar esses limites e pode ser informada por `TIKTOK_SIGN_API_KEY` ou `SIGN_API_KEY` como variável de ambiente. O repositório fixa `TikTokLive==7.0.1` para tornar a instalação reproduzível; isso não é uma garantia de disponibilidade.
 
 A disponibilidade de curtidas com identificação individual depende dos dados enviados pelo TikTok. Quando o evento não inclui o autor, o jogo usa o personagem coletivo da torcida. O projeto não deve ser usado para fabricar interações ou simular atividade real na plataforma.
 
