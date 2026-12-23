@@ -35,6 +35,12 @@ test('a interface é fixada em português do Brasil', () => {
   assert.equal(sanitizeArenaSettings({ lang: 'fr' }).lang, 'pt-BR');
 });
 
+test('eventos simulados ficam desligados por padrão e exigem opt-in', () => {
+  assert.equal(ARENA_DEFAULTS.demo, false);
+  assert.equal(sanitizeArenaSettings({}).demo, false);
+  assert.equal(sanitizeArenaSettings({ demo: true }).demo, true);
+});
+
 test('布尔开关可关不可乱', () => {
   const s = sanitizeArenaSettings({ voice: false, demo: false, portrait: true });
   assert.equal(s.voice, false);
