@@ -42,7 +42,7 @@ O TikTok pode enviar curtidas agregadas sem identificar uma pessoa específica. 
 
 ## Conexão e privacidade
 
-A ponte recebe eventos de uma LIVE pública pelo cliente comunitário TikTokLive. Ela não solicita senha, cookie ou token da sua conta. Não compartilhe credenciais da conta para usar este projeto.
+A ponte recebe eventos de uma LIVE pública pelo cliente comunitário TikTokLive. Ela não solicita senha, cookie ou token da sua conta. Não compartilhe credenciais da conta para usar este projeto. Se você recebeu uma chave de API para o serviço de assinatura compatível, pode defini-la na variável de ambiente `TIKTOK_SIGN_API_KEY` antes de abrir o Avatar Arena; não coloque a chave no código nem em commits.
 
 **Atenção:** TikTokLive é uma biblioteca não oficial baseada em engenharia reversa do protocolo Webcast. Não é uma API oficial do TikTok, pode parar de funcionar após mudanças da plataforma e utiliza um serviço externo de assinatura de conexão. O projeto não garante disponibilidade contínua. Confira as condições de uso do TikTok e da biblioteca antes de transmitir.
 
