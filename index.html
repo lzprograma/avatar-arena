@@ -408,7 +408,7 @@ $('btnOrientation').addEventListener('click', () => {
 
 // ---------- 互动 ----------
 const ME = 'Eu';
-const demoOn = () => settings.demo;
+const demoOn = () => FORCED_DEMO || settings.demo;
 function ensureMe() {
   if (!arena.avatars.get(ME)?.alive) arena.feed({ type: 'like', name: ME, count: 1 });
 }
@@ -450,7 +450,7 @@ $('btnClear').addEventListener('click', () => {
 });
 $('btnDemo').addEventListener('click', () => {
   settings.demo = !settings.demo;
-  demo.quiet = !settings.demo || bridgeState.state === 'live';
+  demo.quiet = bridgeState.state === 'live' || bridgeState.state === 'connecting' || !settings.demo;
   saveSettings();
   applyI18n();
 });
