@@ -8,11 +8,11 @@
 // -----------------------------------------------------------------------------
 
 export const TITLES = {
-  king: { zh: '本局王者', en: 'Round King' },
-  giant: { zh: '巨物', en: 'Colossus' },
-  firstBlood: { zh: '首杀', en: 'First Blood' },
-  combo: { zh: '连吃王', en: 'Feeding Frenzy' },
-  revenge: { zh: '复仇成功', en: 'Revenge' }
+  king: { 'pt-BR': 'Campeão da rodada' },
+  giant: { 'pt-BR': 'Gigante' },
+  firstBlood: { 'pt-BR': 'Primeiro abate' },
+  combo: { 'pt-BR': 'Predador em série' },
+  revenge: { 'pt-BR': 'Vingança' }
 };
 
 export const ROUND_DEFAULTS = {
