@@ -187,7 +187,12 @@ async def run_bridge(username: str) -> None:
         await broadcast(payload)
 
     async def connect_stream() -> None:
+        # Cada tentativa recebe um cliente novo, mas a sessão HTTP é fechada
+        # com client.web.close(); client.close() usa limpeza síncrona do loop.
         client = TikTokLiveClient(unique_id="@" + username)
+        live_ended = asyncio.Event()
+        stream_task = None
+        live_end_waiter = None
 
         async def on_connect(event: ConnectEvent) -> None:
             state["room_id"] = str(getattr(event, "room_id", "") or "")
@@ -201,6 +206,7 @@ async def run_bridge(username: str) -> None:
         async def on_live_end(_: LiveEndEvent) -> None:
             logging.info("A LIVE de @%s terminou.", username)
             await announce_status("offline")
+            live_ended.set()
 
         async def on_like(event: LikeEvent) -> None:
             payload = like_event_payload(event)
@@ -210,9 +216,9 @@ async def run_bridge(username: str) -> None:
 
         async def on_comment(event: CommentEvent) -> None:
             user = getattr(event, "user", None)
-            text = str(getattr(event, "comment", "") or getattr(event, "content", "")).strip()
-            payload = event_payload("comment", user, text=text[:120])
-            if payload and text:
+            comment = str(getattr(event, "comment", "") or getattr(event, "content", "")).strip()
+            payload = event_payload("comment", user, text=comment[:120])
+            if payload and comment:
                 remember(user)
                 await broadcast(payload)
 
@@ -245,14 +251,47 @@ async def run_bridge(username: str) -> None:
         client.add_listener(JoinEvent, on_join)
         client.add_listener(FollowEvent, on_follow)
 
-        await announce_status("connecting")
-        logging.info("Conectando ao TikTok LIVE de @%s...", username)
-        await client.connect(
-            process_connect_events=False,
-            fetch_gift_info=True,
-            fetch_live_check=True,
-        )
-        await client.close()
+        try:
+            await announce_status("connecting")
+            logging.info("Conectando ao TikTok LIVE de @%s...", username)
+
+            # start() entrega a tarefa do WebSocket sem usar o caminho de
+            # cancelamento síncrono de connect(). shield permite que o bloco
+            # finally encerre a conexão com disconnect() de forma assíncrona.
+            stream_task = await client.start(
+                process_connect_events=False,
+                fetch_gift_info=True,
+                fetch_live_check=True,
+            )
+            live_end_waiter = asyncio.create_task(live_ended.wait())
+            done, _ = await asyncio.wait(
+                {stream_task, live_end_waiter},
+                return_when=asyncio.FIRST_COMPLETED,
+            )
+
+            if live_end_waiter in done and not stream_task.done():
+                logging.info("Encerrando a conexão após o fim da LIVE.")
+                await client.disconnect()
+
+            await asyncio.shield(stream_task)
+        finally:
+            if live_end_waiter is not None:
+                live_end_waiter.cancel()
+                try:
+                    await live_end_waiter
+                except asyncio.CancelledError:
+                    pass
+
+            # disconnect() e web.close() são assíncronos e não tentam executar
+            # run_until_complete dentro do event loop já ativo.
+            try:
+                await client.disconnect()
+            except Exception:
+                logging.debug("A conexão já estava encerrada.", exc_info=True)
+            try:
+                await client.web.close()
+            except Exception:
+                logging.debug("A sessão HTTP já estava encerrada.", exc_info=True)
 
     async with serve(
         websocket_handler,
